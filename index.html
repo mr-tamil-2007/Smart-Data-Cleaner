@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Format Data Cleaning Tool</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Excel and CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <!-- PDF reader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Word DOCX reader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+    <!-- PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Word DOCX export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Multi-Format Data Cleaning Tool</h1>
+        <p class="subtitle">Upload, Analyze, Clean, Filter and Download</p>
+
+        <div class="upload-box">
+            <input
+                type="file"
+                id="fileInput"
+                accept=".csv,.xlsx,.xls,.pdf,.docx,.json,.txt"
+            >
+            <button id="cleanBtn">Upload &amp; Clean Data</button>
+        </div>
+
+        <p class="supported">
+            Supported: CSV, XLSX, XLS, PDF, DOCX, JSON, TXT
+        </p>
+
+        <p id="fileName"></p>
+
+        <div id="report" class="hidden">
+            <h2>Data Cleaning Report</h2>
+            <div class="stats">
+                <div class="stat">
+                    <h3 id="totalRows">0</h3>
+                    <p>Total Rows</p>
+                </div>
+                <div class="stat">
+                    <h3 id="nullCount">0</h3>
+                    <p>Null Rows Removed</p>
+                </div>
+                <div class="stat">
+                    <h3 id="duplicateCount">0</h3>
+                    <p>Duplicates Removed</p>
+                </div>
+                <div class="stat">
+                    <h3 id="invalidCount">0</h3>
+                    <p>Invalid Rows Removed</p>
+                </div>
+                <div class="stat success">
+                    <h3 id="cleanRows">0</h3>
+                    <p>Clean Rows</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tableSection" class="hidden">
+            <h2>Cleaned Dataset</h2>
+
+            <div class="filter-area">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search data..."
+                >
+
+                <select id="columnFilter">
+                    <option value="all">All Columns</option>
+                </select>
+
+                <select id="pageSize">
+                    <option value="10">10 Rows</option>
+                    <option value="25">25 Rows</option>
+                    <option value="50">50 Rows</option>
+                    <option value="100">100 Rows</option>
+                </select>
+
+                <button id="resetBtn">Reset Filters</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="dataTable"></table>
+            </div>
+
+            <div class="pagination">
+                <button id="prevBtn">Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextBtn">Next</button>
+            </div>
+
+            <p id="resultCount"></p>
+
+            <div class="download-area">
+                <select id="downloadFormat" aria-label="Choose download format">
+                    <option value="csv">CSV</option>
+                    <option value="xlsx">Excel (XLSX)</option>
+                    <option value="pdf">PDF</option>
+                    <option value="json">JSON</option>
+                    <option value="txt">TXT</option>
+                    <option value="docx">Word (DOCX)</option>
+                </select>
+
+                <button id="downloadBtn" class="download">
+                    Download Cleaned Data
+                </button>
+            </div>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>

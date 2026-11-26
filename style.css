@@ -1,0 +1,776 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   1. GLOBAL SETTINGS
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff4fa3;
+    --purple: #a855f7;
+    --cyan: #38e8ff;
+    --blue: #5685ff;
+    --orange: #ffad5c;
+    --green: #31e6a0;
+
+    --background: #090b19;
+    --card: rgba(22, 26, 49, 0.88);
+    --border: rgba(255,255,255,0.10);
+    --text: #f5f5ff;
+    --muted: #a8aecb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 35px 20px;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,79,163,0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 25%,
+            rgba(56,232,255,0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(168,85,247,0.18),
+            transparent 40%
+        ),
+        var(--background);
+
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   2. ANIMATED BACKGROUND
+============================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 35%,
+            rgba(255,79,163,0.07),
+            transparent 65%
+        );
+
+    background-size: 200% 200%;
+    animation: backgroundFlow 12s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ==============================
+   3. MAIN CONTAINER
+============================== */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 38px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,0.35),
+        0 0 35px rgba(168,85,247,0.10);
+
+    animation: pageEnter 1s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==============================
+   4. MAIN HEADING
+============================== */
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 800;
+
+    text-align: center;
+    letter-spacing: 1.5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff70b8,
+            #c58bff,
+            #57eaff,
+            #ffad5c
+        );
+
+    background-size: 250% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: headingGlow 6s linear infinite;
+
+    margin-bottom: 13px;
+}
+
+@keyframes headingGlow {
+    to {
+        background-position: 250% center;
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+
+    font-size: 16px;
+    font-weight: 500;
+
+    letter-spacing: 0.7px;
+    margin-bottom: 35px;
+}
+
+/* ==============================
+   5. UPLOAD SECTION
+============================== */
+
+.upload-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding: 35px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,79,163,0.09),
+            rgba(56,232,255,0.07),
+            rgba(168,85,247,0.10)
+        );
+
+    border: 1px dashed rgba(255,79,163,0.65);
+    border-radius: 20px;
+
+    transition: all 0.4s ease;
+}
+
+.upload-box:hover {
+    border-color: var(--cyan);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(56,232,255,0.15),
+        inset 0 0 20px rgba(168,85,247,0.06);
+}
+
+/* File input */
+
+input[type="file"] {
+    max-width: 100%;
+    padding: 13px;
+
+    color: var(--text);
+    background: rgba(10,13,30,0.8);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ==============================
+   6. INPUTS AND SELECT
+============================== */
+
+input,
+select {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+
+    padding: 13px 16px;
+
+    color: var(--text);
+    background: #171b35;
+
+    border: 1px solid rgba(168,85,247,0.35);
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 0 3px rgba(56,232,255,0.10),
+        0 0 15px rgba(56,232,255,0.12);
+}
+
+input::placeholder {
+    color: #9098b6;
+}
+
+select option {
+    background: #171b35;
+    color: white;
+}
+
+/* ==============================
+   7. PREMIUM BUTTONS
+============================== */
+
+button {
+    position: relative;
+    overflow: hidden;
+
+    padding: 13px 23px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #ed459d,
+            #9254ed,
+            #5478ff
+        );
+
+    color: white;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+
+    box-shadow:
+        0 5px 18px rgba(168,85,247,0.22);
+}
+
+button:hover {
+    transform: translateY(-4px);
+
+    filter: brightness(1.15);
+
+    box-shadow:
+        0 8px 25px rgba(255,79,163,0.25),
+        0 0 20px rgba(56,232,255,0.15);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==============================
+   8. SUPPORTED FILES
+============================== */
+
+.supported {
+    text-align: center;
+
+    color: var(--cyan);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-top: 18px;
+}
+
+#fileName {
+    text-align: center;
+
+    color: #ff80bd;
+
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* ==============================
+   9. SECTION HEADINGS
+============================== */
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #f5d0ff;
+
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+}
+
+#report,
+#tableSection {
+    margin-top: 38px;
+    animation: sectionReveal 0.7s ease both;
+}
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   10. STATISTICS CARDS
+============================== */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(155px, 1fr));
+
+    gap: 17px;
+}
+
+.stat {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.07),
+            rgba(255,255,255,0.025)
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    transition: all 0.35s ease;
+
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.stat:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.stat:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.stat:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.stat:nth-child(5) {
+    animation-delay: 1.2s;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.stat:hover {
+    border-color: var(--pink);
+
+    box-shadow:
+        0 0 25px rgba(255,79,163,0.16);
+
+    transform: translateY(-7px) scale(1.02);
+}
+
+.stat h3 {
+    font-family: 'Rajdhani', sans-serif;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    color: var(--pink);
+
+    margin-bottom: 8px;
+
+    text-shadow:
+        0 0 15px rgba(255,79,163,0.4);
+}
+
+.stat p {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #d1d4ed;
+}
+
+.stat.success {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(49,230,160,0.13),
+            rgba(49,230,160,0.03)
+        );
+
+    border-color: rgba(49,230,160,0.35);
+}
+
+.stat.success h3 {
+    color: var(--green);
+}
+
+/* ==============================
+   11. SEARCH AND FILTER
+============================== */
+
+.filter-area {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-area select {
+    min-width: 135px;
+}
+
+/* ==============================
+   12. DATA TABLE
+============================== */
+
+.table-wrapper {
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    background: rgba(12,15,32,0.7);
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px 17px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.07);
+
+    font-size: 14px;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            110deg,
+            #963b94,
+            #5949aa,
+            #316f9c
+        );
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+td {
+    color: #e2e5fa;
+}
+
+tbody tr {
+    background: rgba(255,255,255,0.015);
+
+    transition: background 0.25s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(168,85,247,0.055);
+}
+
+tbody tr:hover {
+    background: rgba(56,232,255,0.09);
+}
+
+/* ==============================
+   13. PAGINATION
+============================== */
+
+.pagination {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin: 25px 0;
+}
+
+#pageInfo {
+    color: var(--cyan);
+
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#resultCount {
+    text-align: center;
+
+    color: var(--muted);
+
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+/* ==============================
+   14. DOWNLOAD BUTTON
+============================== */
+
+.download {
+    display: block;
+    margin: 25px auto;
+
+    padding: 16px 30px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #00a879,
+            #13c9c4,
+            #258bdf
+        );
+
+    border: 1px solid rgba(56,232,255,0.5);
+
+    box-shadow:
+        0 5px 20px rgba(0,200,190,0.15);
+}
+
+.download:hover {
+    box-shadow:
+        0 0 25px rgba(56,232,255,0.35);
+}
+
+/* ==============================
+   15. STATUS MESSAGE
+============================== */
+
+#message {
+    text-align: center;
+
+    margin-top: 22px;
+
+    color: var(--green);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ==============================
+   16. HIDDEN ELEMENTS
+============================== */
+
+.hidden {
+    display: none !important;
+}
+
+/* ==============================
+   17. CUSTOM SCROLLBAR
+============================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #090b19;
+}
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            180deg,
+            var(--pink),
+            var(--purple),
+            var(--cyan)
+        );
+
+    border-radius: 20px;
+}
+
+/* ==============================
+   18. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 22px 15px;
+        border-radius: 17px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .upload-box {
+        padding: 22px 12px;
+    }
+
+    .filter-area {
+        flex-direction: column;
+    }
+
+    .filter-area input,
+    .filter-area select {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat {
+        padding: 20px 8px;
+    }
+
+    .stat h3 {
+        font-size: 27px;
+    }
+
+    .pagination {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+
+/* ==============================
+   19. ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
